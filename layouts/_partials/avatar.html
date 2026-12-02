@@ -1,0 +1,6 @@
+{{- $size := .size | default 44 -}}
+{{- with site.Params.avatar -}}
+  <img class="avatar" src="{{ . | relURL }}" alt="" width="{{ $size }}" height="{{ $size }}" style="width:{{ $size }}px;height:{{ $size }}px">
+{{- else -}}
+  <span class="avatar avatar-initial" aria-hidden="true" style="width:{{ $size }}px;height:{{ $size }}px;font-size:{{ div $size 2.4 }}px">{{ substr site.Params.author 0 1 }}</span>
+{{- end -}}

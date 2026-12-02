@@ -1,8 +1,10 @@
 {{ define "main" }}
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="dek">{{ . }}</div>{{ end }}
+  </header>
   {{ with .Sections }}
-    <h2>Themen</h2>
+    <h2 class="section-title">Themen</h2>
     <ul class="topics">
       {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .RegularPagesRecursive }}</span></li>{{ end }}
     </ul>
@@ -10,7 +12,7 @@
   {{ $pages := where .Pages "Kind" "page" }}
   {{ if eq .Section "blog" }}{{ $pages = $pages.ByDate.Reverse }}{{ else }}{{ $pages = $pages.ByTitle }}{{ end }}
   {{ with $pages }}
-    {{ if ne $.Section "blog" }}<h2>Artikel</h2>{{ end }}
-    <ul class="list">{{ range . }}{{ partial "item.html" . }}{{ end }}</ul>
+    {{ if ne $.Section "blog" }}<h2 class="section-title">Artikel</h2>{{ end }}
+    <ul class="cards">{{ range . }}{{ partial "card.html" . }}{{ end }}</ul>
   {{ end }}
 {{ end }}

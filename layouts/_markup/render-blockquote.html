@@ -1,0 +1,10 @@
+{{- if eq .Type "alert" -}}
+  {{- $labels := dict "note" "Hinweis" "tip" "Tipp" "important" "Wichtig" "warning" "Achtung" "caution" "Vorsicht" -}}
+  {{- $type := lower .AlertType -}}
+  <div class="callout callout-{{ $type }}" role="note">
+    <p class="callout-title">{{ with .AlertTitle }}{{ . }}{{ else }}{{ index $labels $type | default (title $type) }}{{ end }}</p>
+    {{ .Text }}
+  </div>
+{{- else -}}
+  <blockquote>{{ .Text }}</blockquote>
+{{- end -}}

@@ -8,6 +8,9 @@ enableRobotsTXT = true
 [params]
   description = "Wissenssammlung und Blog"
   author = "Chris"
+  authorRole = ""             # optional, z. B. "IT-Admin"; erscheint neben dem Namen
+  authorBio = ""              # optional: ein Satz über dich für die Autorbox unter Artikeln
+  # avatar = "img/avatar.jpg" # optional: Bild unter static/img/; sonst Initiale
 
 [taxonomies]
   tag = "tags"
@@ -17,6 +20,10 @@ enableRobotsTXT = true
 
 [markup.highlight]
   noClasses = false   # Code-Farben kommen aus static/css/syntax.css
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 3
 
 [markup.goldmark.renderer]
   unsafe = false      # kein rohes HTML in Markdown

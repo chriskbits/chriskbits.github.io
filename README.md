@@ -50,10 +50,24 @@ Text in Markdown …
 | `title`   | Überschrift                                                      |
 | `date`    | Veröffentlichungsdatum (Blog-Reihenfolge)                        |
 | `tags`    | Gemeinsame Tags für Blog und Wissen, z. B. `["hugo", "linux"]`   |
-| `summary` | Optional: Kurzbeschreibung für Listen und Suche                  |
+| `summary` | Optional: Untertitel unter der Überschrift, auch für Listen und Suche |
+| `tldr`    | Optional: Liste für die Box „Kurz gesagt“ am Artikelanfang       |
 | `draft`   | `true` = wird nicht veröffentlicht                               |
 
 Bei Blog-Beiträgen ohne `summary` trennt `<!--more-->` den Anrisstext vom Rest.
+
+Hinweisboxen schreibt man als Markdown-Zitat mit Markierung (`[!NOTE]`, `[!TIP]`, `[!IMPORTANT]`,
+`[!WARNING]`, `[!CAUTION]`):
+
+```markdown
+> [!TIP]
+> Text der Box.
+```
+
+Ab drei Zwischenüberschriften gibt es automatisch ein Inhaltsverzeichnis (auf großen Bildschirmen
+klebend links neben dem Text). Lesezeit, Autorbox und „Ähnliche Artikel“ (über gemeinsame Tags)
+kommen ebenfalls automatisch. Name, Rolle, Kurzbio und Profilbild für Byline und Autorbox stehen
+unter `[params]` in `hugo.toml`.
 
 Bilder: Artikel als Ordner anlegen (`content/blog/mein-thema/index.md`), Bild daneben legen und mit
 `![Beschreibung](bild.jpg)` einbinden.
