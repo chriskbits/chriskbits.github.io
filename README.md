@@ -64,7 +64,7 @@ Hinweisboxen schreibt man als Markdown-Zitat mit Markierung (`[!NOTE]`, `[!TIP]`
 > Text der Box.
 ```
 
-Ab drei Zwischenüberschriften gibt es automatisch ein Inhaltsverzeichnis (auf großen Bildschirmen
+Ab zwei Zwischenüberschriften gibt es automatisch ein Inhaltsverzeichnis (auf großen Bildschirmen
 klebend links neben dem Text). Lesezeit, Autorbox und „Ähnliche Artikel“ (über gemeinsame Tags)
 kommen ebenfalls automatisch. Name, Rolle, Kurzbio und Profilbild für Byline und Autorbox stehen
 unter `[params]` in `hugo.toml`.
