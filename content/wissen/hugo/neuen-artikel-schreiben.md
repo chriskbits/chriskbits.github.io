@@ -58,4 +58,4 @@ Eine eigene Überschrift geht so: `> [!TIP] Meine Überschrift`.
 
 ### Inhaltsverzeichnis
 
-Ab drei Zwischenüberschriften erscheint automatisch ein Inhaltsverzeichnis, auf großen Bildschirmen links neben dem Text.
+Ab zwei Zwischenüberschriften erscheint automatisch ein Inhaltsverzeichnis, auf großen Bildschirmen links neben dem Text.

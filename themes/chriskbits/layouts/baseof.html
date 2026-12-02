@@ -39,5 +39,7 @@
   </footer>
   {{ $copy := resources.Get "js/copy.js" | minify | fingerprint }}
   <script src="{{ $copy.RelPermalink }}" integrity="{{ $copy.Data.Integrity }}" defer></script>
+  <script>/* Inhaltsverzeichnis auf kleinen Bildschirmen zugeklappt starten */
+    if (!matchMedia("(min-width: 56rem)").matches) document.querySelectorAll("details.toc").forEach(function (d) { d.open = false; });</script>
 </body>
 </html>

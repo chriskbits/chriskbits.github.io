@@ -20,7 +20,7 @@ Nur Standard-Markdown und Front Matter, keine Shortcodes:
 
 - `summary` als Untertitel, `tldr` (Liste oder Satz) für die Box „Kurz gesagt“
 - Markdown-Alerts (`> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) als Hinweisboxen
-- Inhaltsverzeichnis ab drei Zwischenüberschriften (für Tiefe 2–3: `markup.tableOfContents` in der Seiten-Config)
+- Inhaltsverzeichnis ab zwei Zwischenüberschriften (für Tiefe 2–3: `markup.tableOfContents` in der Seiten-Config)
 
 ## Aufbau
 

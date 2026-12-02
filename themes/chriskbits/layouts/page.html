@@ -6,7 +6,7 @@
     {{ .Content }}
   </article>
 {{ else }}
-  {{ $toc := ge (len .Fragments.HeadingsMap) 3 }}
+  {{ $toc := ge (len .Fragments.HeadingsMap) 2 }}
   <article class="article">
     <header class="article-hero">
       <p class="eyebrow">

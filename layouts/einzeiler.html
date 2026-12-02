@@ -1,27 +1,43 @@
 {{ define "main" }}
+  {{ $gruppen := hugo.Data.einzeiler }}
   <article class="einzeiler">
-    <h1>{{ .Title }}</h1>
-    {{ .Content }}
-    {{ $gruppen := hugo.Data.einzeiler }}
-    {{ with $gruppen }}
-      <nav class="jump" aria-label="Gruppen">
-        {{ range . }}<a href="#{{ .gruppe | anchorize }}">{{ .gruppe }}</a>{{ end }}
-      </nav>
-    {{ end }}
-    {{ range $gruppen }}
-      <h2 id="{{ .gruppe | anchorize }}">{{ .gruppe }}</h2>
-      {{ range .befehle }}{{ $b := . }}
-        <section class="oneliner" id="{{ .titel | anchorize }}">
-          <h3><a href="#{{ .titel | anchorize }}">{{ .titel }}</a></h3>
-          {{ transform.Highlight (trim .code "\n") (.sprache | default "powershell") }}
-          {{ with .beschreibung }}<p>{{ . | markdownify }}</p>{{ end }}
-          {{ with .link }}
-            {{ $u := urls.Parse . }}
-            {{ $quelle := cond (eq $u.Host "learn.microsoft.com") "Microsoft Learn" ($u.Host | strings.TrimPrefix "www.") }}
-            <p class="meta">Referenz: <a href="{{ . }}">{{ $b.linktext | default (printf "%s: %s" $quelle (path.Base $u.Path)) }}</a></p>
-          {{ end }}
-        </section>
+    <header class="article-hero">
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.summary }}<p class="dek">{{ . }}</p>{{ end }}
+    </header>
+    <div class="article-grid{{ with $gruppen }} has-toc{{ end }}">
+      {{ with $gruppen }}
+        <aside class="toc-aside" aria-label="Inhaltsverzeichnis">
+          <details class="toc" open>
+            <summary>Inhaltsverzeichnis</summary>
+            <nav id="TableOfContents"><ul>
+              {{ range . }}
+                <li><a href="#{{ .gruppe | anchorize }}">{{ .gruppe }}</a>
+                  <ul>{{ range .befehle }}<li><a href="#{{ .titel | anchorize }}">{{ .titel }}</a></li>{{ end }}</ul>
+                </li>
+              {{ end }}
+            </ul></nav>
+          </details>
+        </aside>
       {{ end }}
-    {{ end }}
+      <div class="prose">
+        {{ .Content }}
+        {{ range $gruppen }}
+          <h2 id="{{ .gruppe | anchorize }}">{{ .gruppe }}</h2>
+          {{ range .befehle }}{{ $b := . }}
+            <section class="oneliner" id="{{ .titel | anchorize }}">
+              <h3><a href="#{{ .titel | anchorize }}">{{ .titel }}</a></h3>
+              {{ transform.Highlight (trim .code "\n") (.sprache | default "powershell") }}
+              {{ with .beschreibung }}<p>{{ . | markdownify }}</p>{{ end }}
+              {{ with .link }}
+                {{ $u := urls.Parse . }}
+                {{ $quelle := cond (eq $u.Host "learn.microsoft.com") "Microsoft Learn" ($u.Host | strings.TrimPrefix "www.") }}
+                <p class="meta">Referenz: <a href="{{ . }}">{{ $b.linktext | default (printf "%s: %s" $quelle (path.Base $u.Path)) }}</a></p>
+              {{ end }}
+            </section>
+          {{ end }}
+        {{ end }}
+      </div>
+    </div>
   </article>
 {{ end }}
