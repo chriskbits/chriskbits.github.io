@@ -2,6 +2,7 @@ baseURL = "https://chriskbits.com/"
 locale = "de-DE"
 defaultContentLanguage = "de"
 title = "chriskbits"
+theme = "chriskbits"          # Design liegt in themes/chriskbits/; zum Wechseln nur diese Zeile ändern
 enableGitInfo = true          # "Zuletzt aktualisiert" aus der Git-Historie
 enableRobotsTXT = true
 
@@ -19,7 +20,7 @@ enableRobotsTXT = true
   home = ["HTML", "RSS", "JSON"]   # JSON = Suchindex für /suche/
 
 [markup.highlight]
-  noClasses = false   # Code-Farben kommen aus static/css/syntax.css
+  noClasses = false   # Code-Farben kommen aus dem Theme (assets/css/syntax.css)
 
 [markup.tableOfContents]
   startLevel = 2
