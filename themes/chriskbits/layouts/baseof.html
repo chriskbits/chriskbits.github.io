@@ -37,5 +37,7 @@
       <p class="copyright">© {{ now.Year }} {{ site.Params.author }}</p>
     </div>
   </footer>
+  {{ $copy := resources.Get "js/copy.js" | minify | fingerprint }}
+  <script src="{{ $copy.RelPermalink }}" integrity="{{ $copy.Data.Integrity }}" defer></script>
 </body>
 </html>
