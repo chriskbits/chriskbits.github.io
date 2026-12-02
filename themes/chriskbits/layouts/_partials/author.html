@@ -1,0 +1,8 @@
+<aside class="author-card" aria-label="Über den Autor">
+  {{ partial "avatar.html" (dict "size" 64) }}
+  <div>
+    <p class="author-label">Geschrieben von</p>
+    <p class="author-name"><a href="{{ "ueber/" | relURL }}">{{ site.Params.author }}</a>{{ with site.Params.authorRole }} <span class="byline-role">· {{ . }}</span>{{ end }}</p>
+    {{ with site.Params.authorBio }}<p class="author-bio">{{ . }}</p>{{ end }}
+  </div>
+</aside>

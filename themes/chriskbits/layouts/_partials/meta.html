@@ -1,0 +1,16 @@
+{{- $author := site.Params.author -}}
+<div class="byline">
+  {{ partial "avatar.html" (dict "size" 44) }}
+  <div>
+    <p class="byline-name">{{ $author }}{{ with site.Params.authorRole }} <span class="byline-role">· {{ . }}</span>{{ end }}</p>
+    <p class="meta">
+      {{- if eq .Section "blog" -}}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        {{- if and .Lastmod (gt (.Lastmod.Sub .Date).Hours 24) }} · Aktualisiert am <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time>{{ end }}
+      {{- else if .Lastmod -}}
+        Aktualisiert am <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time>
+      {{- end }}
+      · {{ .ReadingTime }} Min. Lesezeit
+    </p>
+  </div>
+</div>

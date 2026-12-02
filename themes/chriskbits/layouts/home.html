@@ -1,0 +1,16 @@
+{{ define "main" }}
+  <section class="intro prose">{{ .Content }}</section>
+
+  <h2 class="section-title">Neueste Beiträge</h2>
+  <ul class="cards">
+    {{ range first 6 (where site.RegularPages "Section" "blog") }}{{ partial "card.html" . }}{{ end }}
+  </ul>
+  <p><a class="more" href="{{ "blog/" | relURL }}">Alle Beiträge →</a></p>
+
+  <h2 class="section-title">Wissen nach Themen</h2>
+  <ul class="topics">
+    {{ with site.GetPage "/wissen" }}{{ range .Sections }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="count">{{ len .RegularPagesRecursive }}</span></li>
+    {{ end }}{{ end }}
+  </ul>
+{{ end }}

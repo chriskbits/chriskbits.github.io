@@ -12,18 +12,30 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
-    <nav>
-      {{ range site.Menus.main }}
-        <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
-      {{ end }}
-    </nav>
+    <div class="wrap header-inner">
+      <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+      <nav>
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </div>
   </header>
-  <main>
+  <main class="wrap">
     {{ block "main" . }}{{ end }}
   </main>
   <footer class="site-footer">
-    © {{ now.Year }} {{ site.Params.author }} · <a href="{{ "index.xml" | relURL }}">RSS</a>
+    <div class="wrap footer-inner">
+      <div>
+        <a class="site-title" href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+        <p>{{ site.Params.description }}</p>
+      </div>
+      <nav aria-label="Fußzeile">
+        {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+        <a href="{{ "index.xml" | relURL }}">RSS</a>
+      </nav>
+      <p class="copyright">© {{ now.Year }} {{ site.Params.author }}</p>
+    </div>
   </footer>
   {{ $copy := resources.Get "js/copy.js" | minify | fingerprint }}
   <script src="{{ $copy.RelPermalink }}" integrity="{{ $copy.Data.Integrity }}" defer></script>

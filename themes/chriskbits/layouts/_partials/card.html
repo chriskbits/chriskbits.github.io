@@ -1,0 +1,9 @@
+<li class="card">
+  <p class="eyebrow">{{ .Parent.Title }}</p>
+  <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+  {{ with .Summary }}<p class="summary">{{ . | plainify | truncate 140 }}</p>{{ end }}
+  <p class="meta">
+    {{- if eq .Section "blog" }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_medium" }}</time> · {{ end -}}
+    {{ .ReadingTime }} Min. Lesezeit
+  </p>
+</li>

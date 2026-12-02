@@ -1,0 +1,55 @@
+{{ define "main" }}
+{{ $isArticle := in (slice "blog" "wissen") .Section }}
+{{ if not $isArticle }}
+  <article class="prose plain">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </article>
+{{ else }}
+  {{ $toc := ge (len .Fragments.HeadingsMap) 3 }}
+  <article class="article">
+    <header class="article-hero">
+      <p class="eyebrow">
+        {{ if eq .Section "wissen" }}<a href="{{ "wissen/" | relURL }}">Wissen</a> <span aria-hidden="true">/</span> {{ end -}}
+        <a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a>
+      </p>
+      <h1>{{ .Title }}</h1>
+      {{ with .Params.summary }}<p class="dek">{{ . }}</p>{{ end }}
+      {{ partial "meta.html" . }}
+    </header>
+
+    <div class="article-grid{{ if $toc }} has-toc{{ end }}">
+      {{ if $toc }}
+        <aside class="toc-aside" aria-label="Inhaltsverzeichnis">
+          <details class="toc" open>
+            <summary>Inhaltsverzeichnis</summary>
+            {{ .TableOfContents }}
+          </details>
+        </aside>
+      {{ end }}
+
+      <div class="prose">
+        {{ with .Params.tldr }}
+          <div class="tldr">
+            <p class="tldr-title">Kurz gesagt</p>
+            {{ if reflect.IsSlice . }}<ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ else }}{{ . | markdownify }}{{ end }}
+          </div>
+        {{ end }}
+        {{ .Content }}
+
+        {{ with .GetTerms "tags" }}
+          <ul class="tags post-tags" aria-label="Tags">{{ range . }}<li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>{{ end }}</ul>
+        {{ end }}
+        {{ partial "author.html" . }}
+      </div>
+    </div>
+  </article>
+
+  {{ with first 3 (site.RegularPages.Related .) }}
+    <section class="related">
+      <h2>Ähnliche Artikel</h2>
+      <ul class="cards">{{ range . }}{{ partial "card.html" . }}{{ end }}</ul>
+    </section>
+  {{ end }}
+{{ end }}
+{{ end }}

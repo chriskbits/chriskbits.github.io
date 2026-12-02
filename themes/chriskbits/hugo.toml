@@ -1,0 +1,11 @@
+# Theme "chriskbits": schlichtes Layout für Blog und Wissenssammlung.
+# Diese Werte sind nur Vorgaben. Die Seite überschreibt sie in ihrer eigenen hugo.toml.
+
+[params]
+  authorRole = ""   # optional, erscheint neben dem Autorennamen
+  authorBio = ""    # optional, ein Satz für die Autorbox unter Artikeln
+  # avatar = "img/avatar.jpg"   # optional, Bild unter static/; sonst Initiale
+
+[module]
+  [module.hugoVersion]
+    min = "0.146.0"
