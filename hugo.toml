@@ -13,6 +13,13 @@ enableRobotsTXT = true
   authorBio = ""              # optional: ein Satz über dich für die Autorbox unter Artikeln
   # avatar = "img/avatar.jpg" # optional: Bild unter static/img/; sonst Initiale
 
+  # Sponsor-Pille rechts in der Kopfzeile; ganzen Block löschen, um sie auszublenden
+  [params.sponsor]
+    name = "clouddream team"
+    url = "https://clouddream.team/"
+    logo = "img/clouddream-logo.png"   # unter static/; weiße Schrift, daher dunkle Pille
+    label = "Sponsored by"
+
 [taxonomies]
   tag = "tags"
 

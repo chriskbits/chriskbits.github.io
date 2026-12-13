@@ -19,6 +19,12 @@
           <a href="{{ .URL }}"{{ if or ($.IsMenuCurrent "main" .) ($.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a>
         {{ end }}
       </nav>
+      {{ with site.Params.sponsor }}
+      <a class="sponsor" href="{{ .url }}" target="_blank" rel="sponsored noopener" aria-label="{{ .label | default "Sponsored by" }} {{ .name }}">
+        <span class="sponsor-label">{{ .label | default "Sponsored by" }}</span>
+        <img src="{{ .logo | relURL }}" alt="{{ .name }}" width="380" height="91">
+      </a>
+      {{ end }}
     </div>
   </header>
   <main class="wrap">
