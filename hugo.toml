@@ -57,7 +57,17 @@ enableRobotsTXT = true
     name = "Suche"
     pageRef = "/suche"
     weight = 40
-  [[menus.main]]
+
+  # Nur in der Fußzeile (nach dem Hauptmenü)
+  [[menus.footer]]
     name = "Über mich"
     pageRef = "/ueber"
-    weight = 50
+    weight = 10
+  [[menus.footer]]
+    name = "Impressum"
+    pageRef = "/impressum"
+    weight = 20
+  [[menus.footer]]
+    name = "Datenschutz"
+    pageRef = "/datenschutz"
+    weight = 30

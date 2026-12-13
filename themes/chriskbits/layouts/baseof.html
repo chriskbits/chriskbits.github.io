@@ -38,6 +38,7 @@
       </div>
       <nav aria-label="Fußzeile">
         {{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+        {{ range site.Menus.footer }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
         <a href="{{ "index.xml" | relURL }}">RSS</a>
       </nav>
       <p class="copyright">© {{ now.Year }} {{ site.Params.author }}</p>
